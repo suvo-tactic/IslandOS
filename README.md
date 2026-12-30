@@ -1,35 +1,31 @@
-# SwiftUI + GitHub Actions iOS starter
+# IslandOS MVP
 
-This starter is designed for editing on Ubuntu and building on a GitHub-hosted macOS runner.
+A SwiftUI starter implementation of IslandOS: a dark neon personal dashboard with a local Memory Capsule note, a basic focus-session Live Activity, and a WidgetKit Live Activity extension that supplies Dynamic Island layouts on supported iPhones.
 
-## Requirements
-- GitHub account
-- Git installed on Ubuntu
-- A GitHub repository for this project
-- No Apple ID or signing certificates for the initial unsigned build
+## Build on GitHub Actions
 
-## Project setup
-1. Extract this folder.
-2. Create a new empty GitHub repository.
-3. From this folder, run:
+1. Replace the contents of your existing repository with this project (or upload these files into a new branch first).
+2. Keep `.github/workflows/ios-build.yml` in the repository.
+3. Push to `main` or manually run **Build unsigned IslandOS IPA** from the Actions tab.
+4. Download the `IslandOS-unsigned-IPA` artifact.
 
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial SwiftUI project"
-   git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-   git push -u origin main
-   ```
+The build uses XcodeGen and a macOS GitHub Actions runner. The IPA is unsigned and must be signed with a valid certificate and provisioning profile before installation.
 
-4. In GitHub, open **Actions** and enable workflows if prompted.
-5. The workflow runs on pushes to `main` and can also be started manually from **Actions → Build unsigned iOS IPA → Run workflow**.
-6. Download `unsigned-ipa` from the completed workflow run's Artifacts section.
+## Project identifiers
 
-## Important
-The workflow builds an **unsigned** `.ipa`. It is a packaging/build artifact, not directly installable on an iPhone. Installing on a device requires appropriate signing and provisioning.
+- App target / scheme: `IslandOS`
+- App bundle ID: `com.suvotactic.islandos`
+- Widget extension bundle ID: `com.suvotactic.islandos.widgets`
+- Minimum iOS: 17.0
 
-## Project identity
-Change `PRODUCT_BUNDLE_IDENTIFIER` in `project.yml` to a unique reverse-DNS identifier before building (for example, `com.example.myapp`).
+If your signing service uses an explicit App ID, update it to match the new app bundle ID and make sure the provisioning profile supports the widget extension too. Do not share signing certificates or private keys.
 
-The current screen is a generic animated starter, not a clone of any particular app. Replace it after choosing the reference app and deciding which screens/features to recreate.
+## Included in this MVP
+
+- Futuristic dark dashboard with neon violet and cyan styling
+- Home, Memory, and Studio tabs
+- Simple locally stored quick note using AppStorage
+- 25-minute focus Live Activity start/end controls
+- Lock Screen Live Activity and Dynamic Island presentation
+
+This is an initial MVP, not the complete long-term IslandOS roadmap. It does not yet include cloud sync, AI features, travel planning, persistent task management, or a full theme editor.
