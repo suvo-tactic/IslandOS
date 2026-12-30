@@ -29,7 +29,7 @@ jobs:
       - name: Show Xcode version and schemes
         run: |
           xcodebuild -version
-          xcodebuild -list -project AppCloneStarter.xcodeproj
+          xcodebuild -list -project IslandOS.xcodeproj
 
       - name: Build unsigned iOS archive
         run: |
