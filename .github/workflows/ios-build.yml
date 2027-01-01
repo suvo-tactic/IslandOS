@@ -1,0 +1,65 @@
+name: Build stable IslandOS IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Verify project targets
+        run: |
+          xcodebuild -version
+          xcodebuild -list -project IslandOS.xcodeproj
+
+      - name: Build unsigned iOS archive
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project IslandOS.xcodeproj \
+            -scheme IslandOS \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/IslandOS.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            | tee "$RUNNER_TEMP/xcodebuild-archive.log"
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          APP_PATH="$RUNNER_TEMP/IslandOS.xcarchive/Products/Applications/IslandOS.app"
+          test -d "$APP_PATH"
+          test ! -d "$APP_PATH/PlugIns"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          ditto "$APP_PATH" "$RUNNER_TEMP/ipa/Payload/IslandOS.app"
+          cd "$RUNNER_TEMP/ipa"
+          /usr/bin/zip -qry "$GITHUB_WORKSPACE/IslandOS-Stable-unsigned.ipa" Payload
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: IslandOS-Stable-unsigned-IPA
+          path: IslandOS-Stable-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14

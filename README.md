@@ -1,31 +1,17 @@
-# IslandOS MVP
+# IslandOS Stable Edition
 
-A SwiftUI starter implementation of IslandOS: a dark neon personal dashboard with a local Memory Capsule note, a basic focus-session Live Activity, and a WidgetKit Live Activity extension that supplies Dynamic Island layouts on supported iPhones.
+IslandOS is a SwiftUI iPhone app with a dark neon dashboard, local Memory Capsule, focus countdown, stopwatch, and selectable themes.
 
-## Build on GitHub Actions
+## Stable edition changes
 
-1. Replace the contents of your existing repository with this project (or upload these files into a new branch first).
-2. Keep `.github/workflows/ios-build.yml` in the repository.
-3. Push to `main` or manually run **Build unsigned IslandOS IPA** from the Actions tab.
-4. Download the `IslandOS-unsigned-IPA` artifact.
+- Removed the WidgetKit extension target and embedded `.appex`.
+- Removed ActivityKit/Live Activity code.
+- Kept the main app bundle identifier: `com.suvotactic.islandos`.
+- Added working in-app focus countdown, stopwatch, local completion notification, and persistent theme selection.
+- Kept Memory Capsule notes stored locally with `@AppStorage`.
 
-The build uses XcodeGen and a macOS GitHub Actions runner. The IPA is unsigned and must be signed with a valid certificate and provisioning profile before installation.
+This edition does not provide custom Lock Screen Live Activities or Dynamic Island timer UI. Those require an ActivityKit/WidgetKit extension and compatible signing for that extension.
 
-## Project identifiers
+## Build
 
-- App target / scheme: `IslandOS`
-- App bundle ID: `com.suvotactic.islandos`
-- Widget extension bundle ID: `com.suvotactic.islandos.widgets`
-- Minimum iOS: 17.0
-
-If your signing service uses an explicit App ID, update it to match the new app bundle ID and make sure the provisioning profile supports the widget extension too. Do not share signing certificates or private keys.
-
-## Included in this MVP
-
-- Futuristic dark dashboard with neon violet and cyan styling
-- Home, Memory, and Studio tabs
-- Simple locally stored quick note using AppStorage
-- 25-minute focus Live Activity start/end controls
-- Lock Screen Live Activity and Dynamic Island presentation
-
-This is an initial MVP, not the complete long-term IslandOS roadmap. It does not yet include cloud sync, AI features, travel planning, persistent task management, or a full theme editor.
+The GitHub Actions workflow generates the Xcode project with XcodeGen, builds an unsigned iOS archive, and packages `IslandOS-Stable-unsigned.ipa` as an artifact. Download the artifact from the completed workflow run and sign it with ESign.
